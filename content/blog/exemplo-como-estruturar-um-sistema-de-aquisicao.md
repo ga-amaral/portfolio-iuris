@@ -3,7 +3,7 @@ title: Como estruturar um sistema de aquisição de clientes além do anúncio
 description: Tráfego pago, landing page, CRM e automação funcionam melhor quando estão conectados. Veja como pensar cada etapa do funil.
 date: 2026-12-07
 category: Estratégia
-image: /blog/exemplo-sistema-de-aquisicao.svg
+image: /blog/exemplo-sistema-de-aquisicao-capa.png
 imageAlt: Funil de aquisição conectando anúncio, landing page, CRM, automação e dashboard
 tags: [tráfego pago, CRM, automação]
 ---

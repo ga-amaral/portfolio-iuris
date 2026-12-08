@@ -7,7 +7,9 @@ import { BlogCta } from "@/components/blog/blog-cta";
 import { PostHeader } from "@/components/blog/post-header";
 import { PostTags } from "@/components/blog/post-card";
 import { Reveal } from "@/components/ui/reveal";
-import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { BlogSidebar } from "@/components/blog/blog-sidebar";
+import { FeedCard } from "@/components/blog/feed-card";
+import { getAllSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { Markdown } from "@/lib/markdown";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -51,6 +53,8 @@ export default async function PostPage({ params }: Props) {
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
+  const related = getRelatedPosts(post.slug, 2);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -70,15 +74,28 @@ export default async function PostPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <article aria-labelledby="post-title">
           <PostHeader post={post} />
-          <Reveal className="mx-auto max-w-[calc(720px+2rem)] break-words px-4 motion-reduce:!opacity-100 motion-reduce:!transform-none">
-            <Markdown content={post.content} />
-            {post.tags.length > 0 && (
-              <footer className="mt-10 border-t border-purple-400/20 pt-6">
-                <PostTags tags={post.tags} />
-              </footer>
-            )}
-          </Reveal>
+          <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
+            <Reveal className="min-w-0 max-w-[720px] break-words motion-reduce:!opacity-100 motion-reduce:!transform-none">
+              <Markdown content={post.content} />
+              {post.tags.length > 0 && (
+                <footer className="mt-10 border-t border-purple-400/20 pt-6">
+                  <PostTags tags={post.tags} />
+                </footer>
+              )}
+            </Reveal>
+            <BlogSidebar />
+          </div>
         </article>
+        {related.length > 0 && (
+          <section aria-labelledby="leia-tambem" className="py-12">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <h2 id="leia-tambem" className="mb-6 font-display text-2xl font-bold md:text-3xl">Leia também</h2>
+              <ul className="grid gap-6 md:grid-cols-2">
+                {related.map((p) => <li key={p.slug}><FeedCard post={p} /></li>)}
+              </ul>
+            </div>
+          </section>
+        )}
         <BlogCta showBack />
       </main>
       <Footer />

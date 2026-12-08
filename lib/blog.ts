@@ -14,6 +14,7 @@ export type BlogPost = {
   image: string | null;
   imageAlt: string;
   readingMinutes: number;
+  destaque: boolean;
   content: string;
 };
 
@@ -72,6 +73,7 @@ function readPost(file: string): (BlogPost & { draft: boolean }) | null {
     image: parseImage(data.image, file),
     imageAlt: data.imageAlt || data.title,
     readingMinutes: Math.max(1, Math.round(words / 200)),
+    destaque: data.destaque === "true",
     content: body,
     draft: data.draft === "true",
   };
@@ -95,6 +97,32 @@ export function getAllSlugs(): string[] {
 export function getPostBySlug(slug: string): BlogPost | null {
   if (!SLUG_RE.test(slug)) return null;
   return getAllPosts().find((p) => p.slug === slug) ?? null;
+}
+
+export const POSTS_PER_PAGE = 9;
+
+/** Posts da lateral "Destaques da semana": os marcados com `destaque: true`; se não houver, os mais recentes. */
+export function getFeaturedPosts(limit = 4): BlogPost[] {
+  const all = getAllPosts();
+  const marked = all.filter((p) => p.destaque);
+  return (marked.length ? marked : all).slice(0, limit);
+}
+
+export function getPageCount(): number {
+  return Math.max(1, Math.ceil(getAllPosts().length / POSTS_PER_PAGE));
+}
+
+export function getPostsPage(page: number): BlogPost[] {
+  return getAllPosts().slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+}
+
+/** Posts relacionados para "Leia também": mesma categoria primeiro, depois os mais recentes. */
+export function getRelatedPosts(slug: string, limit = 3): BlogPost[] {
+  const all = getAllPosts();
+  const current = all.find((p) => p.slug === slug);
+  const others = all.filter((p) => p.slug !== slug);
+  const same = others.filter((p) => current && p.category === current.category);
+  return [...same, ...others.filter((p) => !same.includes(p))].slice(0, limit);
 }
 
 const MONTHS = [

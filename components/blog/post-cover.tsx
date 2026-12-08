@@ -10,6 +10,8 @@ type CoverPost = Pick<BlogPost, "slug" | "title" | "category"> & {
 const sizes = {
   card: "(min-width: 1280px) 376px, (min-width: 1024px) calc(33vw - 64px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 82px)",
   featured: "(min-width: 1280px) 560px, (min-width: 1024px) calc(50vw - 80px), calc(100vw - 82px)",
+  feed: "(min-width: 1024px) 700px, calc(100vw - 82px)",
+  side: "(min-width: 1024px) 276px, calc(100vw - 82px)",
   hero: "(min-width: 1088px) 1024px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)",
 };
 

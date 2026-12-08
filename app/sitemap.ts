@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, getAllPosts } from "@/lib/blog";
+import { SITE_URL, getAllPosts, getPageCount } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/` },
     { url: `${SITE_URL}/blog` },
+    ...Array.from({ length: Math.max(0, getPageCount() - 1) }, (_, i) => ({ url: `${SITE_URL}/blog/pagina/${i + 2}` })),
     ...getAllPosts().map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: post.date,
