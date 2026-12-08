@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Sistema de aquisição: anúncio, landing page, CRM, automação e dashboard</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#05050A"/><stop offset="1" stop-color="#0C0B19"/></linearGradient>
+    <linearGradient id="flow"><stop stop-color="#8B3DFF"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#8B3DFF" stop-opacity=".23"/><stop offset="1" stop-color="#8B3DFF" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#F8FAFC" stroke-opacity=".06"/></pattern>
+  </defs>
+  <path d="M0 0h1600v900H0z" fill="url(#bg)"/>
+  <ellipse cx="800" cy="440" rx="740" ry="395" fill="url(#halo)"/>
+  <path d="M0 0h1600v900H0z" fill="url(#grid)"/>
+  <text x="800" y="250" fill="#F8FAFC" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="74">Sistema de aquisição</text>
+  <path d="M200 480H1400" stroke="url(#flow)" stroke-width="6"/>
+  <g transform="translate(116 400)">
+    <rect width="160" height="160" rx="34" fill="#10101D" stroke="#A855F7" stroke-width="3"/>
+    <path d="M48 74h20l42-23v50L68 84H48z M58 85l8 26h13l-8-25" fill="none" stroke="#D8B4FE" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="80" y="224" text-anchor="middle" fill="#F8FAFC" font-family="system-ui,sans-serif" font-weight="600" font-size="38">Anúncio</text>
+  </g>
+  <g transform="translate(418 400)">
+    <rect width="160" height="160" rx="34" fill="#10101D" stroke="#A855F7" stroke-width="3"/>
+    <path d="M42 50h76v64H42z M42 66h76 M52 80h30 M52 95h45" fill="none" stroke="#D8B4FE" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="80" y="224" text-anchor="middle" fill="#F8FAFC" font-family="system-ui,sans-serif" font-weight="600" font-size="38">Landing page</text>
+  </g>
+  <g transform="translate(720 400)">
+    <rect width="160" height="160" rx="34" fill="#10101D" stroke="#A855F7" stroke-width="3"/>
+    <path d="M43 52h74v61H43z M68 52v61 M93 52v61 M49 69h12 M74 82h12 M99 68h12" fill="none" stroke="#D8B4FE" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="80" y="224" text-anchor="middle" fill="#F8FAFC" font-family="system-ui,sans-serif" font-weight="600" font-size="38">CRM</text>
+  </g>
+  <g transform="translate(1022 400)">
+    <rect width="160" height="160" rx="34" fill="#10101D" stroke="#3B82F6" stroke-width="3"/>
+    <path d="M87 45L58 85h22l-8 32 32-45H82z" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="80" y="224" text-anchor="middle" fill="#F8FAFC" font-family="system-ui,sans-serif" font-weight="600" font-size="38">Automação</text>
+  </g>
+  <g transform="translate(1324 400)">
+    <rect width="160" height="160" rx="34" fill="#10101D" stroke="#3B82F6" stroke-width="3"/>
+    <path d="M44 109h76 M44 109V54 M56 94l18-18 14 8 25-27" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="80" y="224" text-anchor="middle" fill="#F8FAFC" font-family="system-ui,sans-serif" font-weight="600" font-size="38">Dashboard</text>
+  </g>
+</svg>

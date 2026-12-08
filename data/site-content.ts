@@ -126,6 +126,7 @@ export const nav: NavItem[] = [
   { label: "Soluções", href: "#solucoes" },
   { label: "Método", href: "#metodo" },
   { label: "Sobre", href: "#sobre" },
+  { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
 ];
 

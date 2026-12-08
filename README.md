@@ -187,6 +187,27 @@ npm run lint
 npm run build
 ```
 
+## Blog
+
+Os posts ficam em `content/blog/<slug>.md`, com frontmatter no topo:
+
+```md
+---
+title: Título do post
+description: Resumo curto (listagem e Google).
+date: 2026-12-07
+category: Estratégia
+tags: [tráfego pago, CRM]
+draft: true   # opcional; remova para publicar
+---
+
+Conteúdo em Markdown (## títulos, **negrito**, listas, links, citações, código).
+```
+
+Para criar um rascunho já com o modelo: `npm run novo-post -- "Título do post"`.
+Para publicar, remova `draft: true`, faça o commit e o push: a Vercel publica em `/blog/<slug>`.
+O sitemap (`/sitemap.xml`) e o `robots.txt` são gerados automaticamente.
+
 ## Licença
 
 © 2026 Iuris Mídia. Todos os direitos reservados.

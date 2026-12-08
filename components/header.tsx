@@ -1,16 +1,72 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { nav, site } from "@/data/site-content";
+import { nav, site, type NavItem } from "@/data/site-content";
 
-export default function Header() {
+function resolveNavTarget(href: string, pathname: string | null) {
+  const isAnchor = href.startsWith("#");
+  const isHome = pathname === "/";
+  return {
+    resolvedHref: isAnchor ? (isHome ? href : `/${href}`) : href,
+    isActive: !isAnchor && Boolean(pathname?.startsWith(href)),
+    useAnchorTag: isAnchor && isHome,
+  };
+}
+
+function HeaderNavLink({
+  item,
+  pathname,
+  className,
+  activeClassName,
+  inactiveClassName,
+  onClick,
+}: {
+  item: NavItem;
+  pathname: string | null;
+  className: string;
+  activeClassName: string;
+  inactiveClassName: string;
+  onClick?: (e: React.MouseEvent<HTMLAnchorElement>, href: string) => void;
+}) {
+  const { resolvedHref, isActive, useAnchorTag } = resolveNavTarget(item.href, pathname);
+  const linkClassName = cn(className, isActive ? activeClassName : inactiveClassName);
+
+  if (useAnchorTag) {
+    return (
+      <a
+        href={resolvedHref}
+        className={linkClassName}
+        onClick={onClick ? (e) => onClick(e, resolvedHref) : undefined}
+      >
+        {item.label}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={resolvedHref}
+      aria-current={isActive ? "page" : undefined}
+      className={linkClassName}
+      onClick={onClick ? (e) => onClick(e, resolvedHref) : undefined}
+    >
+      {item.label}
+    </Link>
+  );
+}
+
+function HeaderContent({ pathname }: { pathname: string | null }) {
   const [isOpen, setIsOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const isHome = pathname === "/";
+  const contactHref = isHome ? "#contato" : "/#contato";
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -21,12 +77,18 @@ export default function Header() {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
 
   const goTo = (e: React.MouseEvent<HTMLElement>, href: string) => {
-    const target = document.querySelector(href);
     setIsOpen(false);
+    if (!href.startsWith("#")) return;
+    const target = document.querySelector(href);
     if (!target) return;
     e.preventDefault();
     history.replaceState(null, "", href);
-    requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() =>
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      })
+    );
   };
 
   React.useEffect(() => {
@@ -56,26 +118,32 @@ export default function Header() {
         aria-label="Navegação principal"
       >
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-3">
+          <Link
+            href="/"
+            aria-label="Iuris Mídia - página inicial"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3"
+          >
             <span className="font-[Space_Grotesk] text-xl font-bold text-white">
               IM
             </span>
             <span className="hidden sm:block text-sm text-muted-foreground">
               {site.tagline}
             </span>
-          </div>
+          </Link>
 
           <div className="hidden md:flex md:items-center md:gap-8">
             {nav.map((item) => (
-              <a
+              <HeaderNavLink
                 key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-white"
-              >
-                {item.label}
-              </a>
+                item={item}
+                pathname={pathname}
+                className="text-sm font-medium transition-colors"
+                activeClassName="relative text-white after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#8B3DFF] after:to-[#A855F7]"
+                inactiveClassName="text-muted-foreground hover:text-white"
+              />
             ))}
-            <Button size="sm" href="#contato">
+            <Button size="sm" href={contactHref}>
               Quero mais clientes
             </Button>
           </div>
@@ -107,21 +175,39 @@ export default function Header() {
         >
           <div className="py-4 space-y-3 border-t border-white/5">
             {nav.map((item) => (
-              <a
+              <HeaderNavLink
                 key={item.href}
-                href={item.href}
-                className="block px-2 py-2 text-base font-medium text-muted-foreground hover:text-white"
-                onClick={(e) => goTo(e, item.href)}
-              >
-                {item.label}
-              </a>
+                item={item}
+                pathname={pathname}
+                className="block px-2 py-2 text-base font-medium transition-colors"
+                activeClassName="rounded-md border-l-2 border-[#A855F7] bg-[#8B3DFF]/10 pl-3 text-white"
+                inactiveClassName="text-muted-foreground hover:text-white"
+                onClick={goTo}
+              />
             ))}
-            <Button className="w-full mt-2" href="#contato" onClick={(e) => goTo(e, "#contato")}>
+            <Button
+              className="w-full mt-2"
+              href={contactHref}
+              onClick={(e) => goTo(e, contactHref)}
+            >
               Quero mais clientes
             </Button>
           </div>
         </motion.div>
       </nav>
     </header>
+  );
+}
+
+function HeaderWithPathname() {
+  const pathname = usePathname();
+  return <HeaderContent pathname={pathname} />;
+}
+
+export default function Header() {
+  return (
+    <React.Suspense fallback={<HeaderContent pathname={null} />}>
+      <HeaderWithPathname />
+    </React.Suspense>
   );
 }
