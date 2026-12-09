@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
 import { footer, nav, site } from "@/data/site-content";
+import { pushDataLayer } from "@/lib/analytics";
 
 function FooterContent({ pathname }: { pathname: string | null }) {
   const isHome = pathname === "/";
@@ -88,6 +89,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
                     href={site.whatsappUrl + "?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Iuris%20M%C3%ADdia%20e%20quero%20gerar%20mais%20clientes."}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => pushDataLayer({ event: "whatsapp_click", link_location: "footer" })}
                     className="hover:text-white transition-colors"
                     aria-label={`Abrir WhatsApp: ${site.whatsappDisplay}`}
                   >

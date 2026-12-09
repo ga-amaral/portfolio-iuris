@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { site } from "@/data/site-content";
+import { pushDataLayer } from "@/lib/analytics";
 
 export function WhatsAppButton() {
   const prefersReducedMotion = useReducedMotion();
@@ -17,6 +18,7 @@ export function WhatsAppButton() {
       href={whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => pushDataLayer({ event: "whatsapp_click", link_location: "floating" })}
       aria-label={`Abrir WhatsApp: ${site.whatsappDisplay}`}
       className="fixed bottom-6 right-6 z-50 flex items-center justify-center h-14 w-14 rounded-full bg-gradient-to-br from-purple-600 to-violet-600 shadow-[0_8px_30px_rgba(139,61,255,0.4)] transition-all duration-300 hover:scale-110 hover:shadow-[0_12px_40px_rgba(139,61,255,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05050A]"
       onMouseEnter={() => setIsHovered(true)}

@@ -5,6 +5,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE_URL}/` },
     { url: `${SITE_URL}/blog` },
+    { url: `${SITE_URL}/privacidade` },
+    { url: `${SITE_URL}/termos` },
     ...Array.from({ length: Math.max(0, getPageCount() - 1) }, (_, i) => ({ url: `${SITE_URL}/blog/pagina/${i + 2}` })),
     ...getAllPosts().map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,

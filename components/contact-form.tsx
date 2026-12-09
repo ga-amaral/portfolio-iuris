@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { GlowCard } from "@/components/ui/glow-card";
 import { Button } from "@/components/ui/button";
 import { contact } from "@/data/site-content";
+import { pushDataLayer } from "@/lib/analytics";
 import { CheckCircle, AlertCircle } from "lucide-react";
 
 function formatPhone(value: string): string {
@@ -157,6 +158,9 @@ export default function ContactForm() {
 
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
+      // Conversão: só dispara após resposta 2xx do webhook, sem dados pessoais
+      pushDataLayer({ event: "generate_lead", form_name: "contato" });
+
       setSubmitStatus("success");
       setSubmitMessage(contact.successMessage);
       setFormData({ name: "", whatsapp: "", email: "", billing: "", message: "", website: "" });
@@ -184,7 +188,7 @@ export default function ContactForm() {
     >
       <div className="absolute inset-0 bg-gradient-to-br from-[#5b21b6] via-[#4c3fd6] to-[#2563eb]" aria-hidden="true" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(255,255,255,0.22)_0%,_transparent_60%)]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[url('/grid.svg')] opacity-[0.06]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-grid" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
