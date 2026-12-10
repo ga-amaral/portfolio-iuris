@@ -131,11 +131,11 @@ export const nav: NavItem[] = [
   { label: "Resultados", href: "#resultados" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Dúvidas", href: "#duvidas" },
+  { label: "Blog", href: "/blog" },
 ];
 
 /** Links extras que aparecem só no rodapé. */
 export const footerNav: NavItem[] = [
-  { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
 ];
 
