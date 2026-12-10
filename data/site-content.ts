@@ -375,7 +375,7 @@ export const footer: FooterContent = {
 export const faq: FAQItem[] = [
   {
     question: "Qual o investimento mínimo para começar?",
-    answer: "Recomendo a partir de R$ 3.000/mês em mídia para ter volume suficiente de dados e otimizar. O valor ideal depende do seu ticket médio e margem.",
+    answer: "Recomendo a partir de R$ 1.000/mês em mídia para ter volume suficiente de dados e otimizar. O valor ideal depende do seu ticket médio e margem.",
   },
   {
     question: "Em quanto tempo vejo resultados?",
