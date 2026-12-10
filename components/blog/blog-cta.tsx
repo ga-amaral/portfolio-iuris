@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/data/site-content";
 import { LightWaves } from "@/components/light-waves";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 
 export function BlogCta({ showBack = false }: { showBack?: boolean }) {
   return (
@@ -20,7 +21,8 @@ export function BlogCta({ showBack = false }: { showBack?: boolean }) {
           Me chama no WhatsApp e me conta do seu negócio. Quem responde sou eu, o Gabriel.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a
+          <WhatsAppLink
+            linkLocation="blog_cta"
             href={site.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
@@ -28,7 +30,7 @@ export function BlogCta({ showBack = false }: { showBack?: boolean }) {
           >
             Falar no WhatsApp
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
+          </WhatsAppLink>
           {showBack && (
             <Link
               href="/blog"

@@ -33,10 +33,13 @@ export function PostHeader({ post }: { post: BlogPost }) {
     <header className="pt-24 pb-10 md:pt-32 md:pb-12">
       <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 motion-reduce:!opacity-100 motion-reduce:!transform-none">
         <nav aria-label="Caminho da página" className="mb-8">
-          <ol className="flex flex-wrap gap-x-3 gap-y-2 text-sm text-white/55">
-            <li><Link href="/" className="hover:text-white">Início</Link></li>
-            <li><span aria-hidden="true" className="mr-3">›</span><Link href="/blog" className="hover:text-white">Blog</Link></li>
-            <li aria-current="page"><span aria-hidden="true" className="mr-3">›</span>{post.title}</li>
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/55">
+            <li className="shrink-0"><Link href="/" className="hover:text-white">Início</Link></li>
+            <li className="flex shrink-0 items-center gap-2"><span aria-hidden="true">›</span><Link href="/blog" className="hover:text-white">Blog</Link></li>
+            <li aria-current="page" className="flex min-w-0 basis-full items-center gap-2 sm:basis-auto sm:flex-1">
+              <span aria-hidden="true" className="hidden sm:inline">›</span>
+              <span className="truncate">{post.title}</span>
+            </li>
           </ol>
         </nav>
         <PostMeta post={post} />

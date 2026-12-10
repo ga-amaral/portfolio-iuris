@@ -1,4 +1,5 @@
 import * as React from "react";
+import { WhatsAppLink } from "@/components/whatsapp-link";
 
 function safeHref(url: string): string | null {
   const u = url.trim();
@@ -31,15 +32,18 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
       const href = lm ? safeHref(lm[2]) : null;
       if (lm && href) {
         const external = /^https?:/i.test(href);
+        const isWhatsApp = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href);
+        const LinkTag: React.ElementType = isWhatsApp ? WhatsAppLink : "a";
         nodes.push(
-          <a
+          <LinkTag
             key={key}
             href={href}
+            {...(isWhatsApp ? { linkLocation: "blog_conteudo" } : {})}
             className="text-[#6ea2ff] underline decoration-[#6ea2ff]/50 underline-offset-4 transition-colors hover:text-[#a9c6ff]"
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {lm[1]}
-          </a>
+          </LinkTag>
         );
       } else {
         nodes.push(lm ? lm[1] : tok);
