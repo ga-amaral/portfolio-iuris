@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { GlowCard } from "@/components/ui/glow-card";
 import { Button } from "@/components/ui/button";
-import { contact } from "@/data/site-content";
+import { contact, site } from "@/data/site-content";
 import { pushDataLayer } from "@/lib/analytics";
 import { CheckCircle, AlertCircle } from "lucide-react";
 
@@ -49,12 +49,12 @@ function validateField(name: string, value: string): string | null {
       if (digits.length > 11) return "WhatsApp deve ter 10 ou 11 dígitos";
       return null;
     case "email":
-      if (!value.trim()) return "E-mail é obrigatório";
+      // opcional: só valida o formato se for preenchido
+      if (!value.trim()) return null;
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "E-mail inválido";
       return null;
     case "billing":
-      if (!value) return "Selecione uma faixa de faturamento";
-      return null;
+      return null; // opcional
     case "message":
       return null;
     default:
@@ -168,7 +168,7 @@ export default function ContactForm() {
     } catch (err) {
       if (err instanceof Error && err.name === "AbortError") {
         setSubmitStatus("error");
-        setSubmitMessage("Tempo de conexão esgotado. Tente novamente ou me chame direto no WhatsApp: https://wa.me/5514991314552");
+        setSubmitMessage("Tempo de conexão esgotado. Tente novamente ou me chame direto no WhatsApp: (14) 99131-4552");
       } else {
         setSubmitStatus("error");
         setSubmitMessage(contact.errorMessage);
@@ -183,26 +183,30 @@ export default function ContactForm() {
   return (
     <section
       id="contato"
-      className="py-12 md:py-20 lg:py-28 relative overflow-hidden"
+      className="relative overflow-hidden border-t border-white/5 py-12 md:py-20 lg:py-28"
       aria-label="Contato"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-[#5b21b6] via-[#4c3fd6] to-[#2563eb]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(255,255,255,0.22)_0%,_transparent_60%)]" aria-hidden="true" />
-      <div className="absolute inset-0 bg-grid" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <Reveal direction="up">
             <SectionHeading
               eyebrow="CONTATO"
-              className="[&>span]:text-white/80 [&>p]:text-white/80"
-              title={contact.title}
+                            title={contact.title}
               subtitle={contact.description}
             />
             <Reveal delay={0.1}>
-              <Button size="lg" href="#contato" className="mt-8 w-full sm:w-auto bg-white text-purple-700 shadow-none hover:bg-white/90 bg-none">
+              <Button
+                size="lg"
+                href={site.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 w-full sm:w-auto"
+                onClick={() => pushDataLayer({ event: "whatsapp_click", link_location: "contato" })}
+              >
                 {contact.buttonLabel}
               </Button>
+              <p className="mt-3 text-sm text-zinc-400">WhatsApp {site.whatsappDisplay}</p>
             </Reveal>
           </Reveal>
 
@@ -257,7 +261,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("name", e.target.value)}
                       onBlur={() => handleBlur("name")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#0C0B19] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.name && errors.name
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -293,7 +297,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("whatsapp", formatPhone(e.target.value))}
                       onBlur={() => handleBlur("whatsapp")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#0C0B19] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.whatsapp && errors.whatsapp
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -330,7 +334,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("email", e.target.value)}
                       onBlur={() => handleBlur("email")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#0C0B19] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.email && errors.email
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -365,7 +369,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("billing", e.target.value)}
                       onBlur={() => handleBlur("billing")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#0C0B19] border rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all appearance-none",
+                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all appearance-none",
                         touched.billing && errors.billing
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -408,7 +412,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("message", e.target.value)}
                       onBlur={() => handleBlur("message")}
                       rows={4}
-                      className="w-full px-4 py-3 bg-[#0C0B19] border border-white/10 rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-transparent transition-all resize-none"
+                      className="w-full px-4 py-3 bg-[#101014] border border-white/10 rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all resize-none"
                       placeholder={contact.fields.message.placeholder}
                       disabled={isSubmitting}
                     />

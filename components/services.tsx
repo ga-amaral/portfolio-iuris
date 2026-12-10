@@ -4,7 +4,6 @@ import * as React from "react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal, RevealItem } from "@/components/ui/reveal";
 import { GlowCard } from "@/components/ui/glow-card";
-import { Button } from "@/components/ui/button";
 import { services, servicesSection } from "@/data/site-content";
 import {
   Zap,
@@ -13,7 +12,6 @@ import {
   FileText,
   Repeat,
   BarChart2,
-  ArrowRight,
 } from "lucide-react";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -23,18 +21,15 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText,
   Repeat,
   BarChart2,
-  ArrowRight,
 };
 
 export default function Services() {
   return (
     <section
-      id="servicos"
+      id="solucoes"
       className="py-12 md:py-20 lg:py-28 relative"
       aria-labelledby="services-heading"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--color-violet)_0%,_transparent_60%)] opacity-10" aria-hidden="true" />
-      
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <SectionHeading
@@ -60,13 +55,9 @@ export default function Services() {
                         {service.title}
                       </h3>
                     </div>
-                    <p className="text-muted-foreground text-sm leading-relaxed flex-1 mb-4">
+                    <p className="text-muted-foreground text-sm leading-relaxed flex-1 ">
                       {service.description}
                     </p>
-                    <Button variant="ghost" size="sm" className="self-start group-hover:translate-x-1 transition-transform">
-                      <span>Saiba mais</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Button>
                   </GlowCard>
                 </RevealItem>
               );

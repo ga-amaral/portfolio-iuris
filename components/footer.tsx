@@ -14,7 +14,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
   return (
     <footer
       id="footer"
-      className="relative border-t border-white/5 bg-[#05050A]"
+      className="relative border-t border-white/5 bg-[#09090C]"
       role="contentinfo"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -27,10 +27,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
                 className="inline-flex items-center gap-3 mb-4"
               >
                 <span className="font-[Space_Grotesk] text-xl font-bold text-white">
-                  IM
-                </span>
-                <span className="text-sm text-muted-foreground">
-                  {site.tagline}
+                  {site.name}
                 </span>
               </Link>
               <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
@@ -52,7 +49,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
                   const linkClassName = cn(
                     "text-sm transition-colors",
                     isActive
-                      ? "font-medium text-white underline decoration-[#A855F7]/70 underline-offset-4"
+                      ? "font-medium text-white underline decoration-purple-400/70 underline-offset-4"
                       : "text-muted-foreground hover:text-white"
                   );
 
@@ -86,7 +83,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
               <address className="not-italic text-sm text-muted-foreground space-y-2">
                 <p>
                   <a
-                    href={site.whatsappUrl + "?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Iuris%20M%C3%ADdia%20e%20quero%20gerar%20mais%20clientes."}
+                    href={site.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => pushDataLayer({ event: "whatsapp_click", link_location: "footer" })}

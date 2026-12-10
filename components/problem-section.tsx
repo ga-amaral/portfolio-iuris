@@ -27,11 +27,9 @@ export default function ProblemSection() {
   return (
     <section
       id="problema"
-      className="py-12 md:py-20 lg:py-28 relative"
+      className="relative border-t border-white/5 bg-[#0D0D11] py-12 md:py-20 lg:py-28"
       aria-labelledby="problem-heading"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--color-violet)_0%,_transparent_60%)] opacity-10" aria-hidden="true" />
-      
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <SectionHeading

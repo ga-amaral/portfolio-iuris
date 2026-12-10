@@ -5,7 +5,14 @@ export interface SiteConfig {
   email: string;
   whatsappDisplay: string;
   whatsappUrl: string;
+  /** Link do WhatsApp já com a mensagem pré-preenchida. */
+  whatsappHref: string;
 }
+
+/** Foto do Gabriel. Para trocar, substitua o arquivo public/gabriel.jpg (ou mude este caminho). */
+export const GABRIEL_PHOTO = "/gabriel.jpg";
+export const GABRIEL_PHOTO_ALT = "Gabriel Amaral, gestor de tráfego da Iuris Mídia";
+export const GABRIEL_PHOTO_SIZE = { width: 832, height: 1160 };
 
 export interface NavItem {
   label: string;
@@ -21,11 +28,6 @@ export interface HeroContent {
     primary: { label: string; href: string };
     secondary: { label: string; href: string };
   };
-  indicators: string[];
-  demoStats: {
-    label: string;
-    value: string;
-  }[];
 }
 
 export interface MetricsStripItem {
@@ -44,13 +46,6 @@ export interface SectionContent {
   subtitle: string;
 }
 
-export interface AcquisitionStep {
-  number: string;
-  icon: string;
-  title: string;
-  description: string;
-}
-
 export interface Service {
   icon: string;
   title: string;
@@ -65,6 +60,14 @@ export interface CaseStudy {
   mainMetric: string;
   secondaryMetrics: string[];
   tags: string[];
+  /** Funil opcional, só com números já exibidos no próprio case. */
+  funnel?: { label: string; value: number }[];
+}
+
+export interface Testimonial {
+  name: string;
+  role: string;
+  text: string;
 }
 
 export interface AuthorityContent {
@@ -111,13 +114,16 @@ export interface FAQItem {
   answer: string;
 }
 
+const WHATSAPP_URL = "https://wa.me/5514991314552";
+
 export const site: SiteConfig = {
   name: "Iuris Mídia",
-  tagline: "Performance & Automação",
-  description: "A Iuris Mídia não é apenas gestão de tráfego. Ela constrói uma estrutura tecnológica completa para captar, organizar e converter leads em clientes. Meta Ads, Google Ads, Landing pages, CRM, Automação, Dados, Crescimento previsível.",
+  tagline: "Tráfego pago para negócios de serviço",
+  description: "Anúncios no Meta e no Google para trazer contatos no WhatsApp de clínicas, escolas, estética e prestadores de serviço. Atendimento direto com o Gabriel.",
   email: "iurismidia@gmail.com",
   whatsappDisplay: "(14) 99131-4552",
-  whatsappUrl: "https://wa.me/5514991314552",
+  whatsappUrl: WHATSAPP_URL,
+  whatsappHref: `${WHATSAPP_URL}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Iuris%20M%C3%ADdia%20e%20quero%20gerar%20mais%20clientes.`,
 };
 
 export const nav: NavItem[] = [
@@ -126,33 +132,27 @@ export const nav: NavItem[] = [
   { label: "Soluções", href: "#solucoes" },
   { label: "Método", href: "#metodo" },
   { label: "Sobre", href: "#sobre" },
+  { label: "Dúvidas", href: "#duvidas" },
   { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
 ];
 
 export const hero: HeroContent = {
-  label: "TRÁFEGO PAGO • CRM • AUTOMAÇÃO",
-  title: "Transformo tráfego pago em um sistema previsível de aquisição de clientes.",
-  highlight: "sistema previsível de aquisição de clientes",
-  subtitle: "Campanhas de Meta Ads e Google Ads conectadas a landing pages, CRM, automações e dados para gerar leads e ajudar sua empresa a vender mais.",
+  label: "TRÁFEGO PAGO PARA NEGÓCIOS DE SERVIÇO",
+  title: "Mais clientes pra quem vende serviço, com anúncios no Meta e no Google.",
+  highlight: "com anúncios no Meta e no Google",
+  subtitle: "Eu crio e gerencio seus anúncios pra trazer contatos no WhatsApp: clínicas, escolas, estética, prestadores de serviço. Você fala direto comigo, o Gabriel.",
   ctas: {
-    primary: { label: "Quero gerar mais clientes", href: "#contato" },
+    primary: { label: "Falar com o Gabriel no WhatsApp", href: site.whatsappHref },
     secondary: { label: "Ver resultados", href: "#resultados" },
   },
-  indicators: ["Meta Ads", "Google Ads", "CRM", "Automação", "Tracking"],
-  demoStats: [
-    { label: "Leads gerados", value: "+128" }, // DEMONSTRATIVO
-    { label: "CPL", value: "R$ 18,40" }, // DEMONSTRATIVO
-    { label: "Taxa de contato", value: "84%" }, // DEMONSTRATIVO
-    { label: "Reuniões agendadas", value: "32" }, // DEMONSTRATIVO
-  ],
 };
 
 export const metricsStrip: MetricsStripItem[] = [
-  { label: "Meta Ads + Google Ads" },
-  { label: "Landing pages de conversão" },
-  { label: "CRM integrado ao funil" },
-  { label: "Automação de follow-up" },
+  { label: "Anúncios no Meta e no Google" },
+  { label: "Contatos direto no seu WhatsApp" },
+  { label: "Acompanhamento diário das campanhas" },
+  { label: "Reunião semanal de resultados" },
 ];
 
 export const problems: Problem[] = [
@@ -195,45 +195,6 @@ export const problemSection: SectionContent = {
     "O clique é apenas o começo. Sem estrutura, o investimento em tráfego vira lead perdido, atendimento lento e falta de previsibilidade.",
 };
 
-export const acquisitionSteps: AcquisitionStep[] = [
-  {
-    number: "1",
-    icon: "Target",
-    title: "Estratégia e oferta",
-    description: "Definimos oferta, público, canais e metas antes de investir um real.",
-  },
-  {
-    number: "2",
-    icon: "Zap",
-    title: "Meta Ads e Google Ads",
-    description: "Campanhas estruturadas com criativos testados e segmentação precisa.",
-  },
-  {
-    number: "3",
-    icon: "MousePointer",
-    title: "Landing page de conversão",
-    description: "Páginas otimizadas para capturar lead qualificado, não só clique.",
-  },
-  {
-    number: "4",
-    icon: "FileText",
-    title: "CRM para organizar leads",
-    description: "Kanban personalizado: cada lead no estágio certo, sem cair no esquecimento.",
-  },
-  {
-    number: "5",
-    icon: "Repeat",
-    title: "Automação de follow-up",
-    description: "Sequências automáticas no WhatsApp e e-mail para nutrir e agendar.",
-  },
-  {
-    number: "6",
-    icon: "BarChart2",
-    title: "Dashboard de resultados",
-    description: "Visão única: investimento, leads, CPL, reuniões, vendas e ROAS em tempo real.",
-  },
-];
-
 export const services: Service[] = [
   {
     icon: "Zap",
@@ -269,9 +230,9 @@ export const services: Service[] = [
 
 export const servicesSection: SectionContent = {
   eyebrow: "SERVIÇOS",
-  title: "Soluções que fazem o funil avançar.",
+  title: "O que eu faço pelo seu negócio.",
   subtitle:
-    "A Iuris Mídia não é apenas gestão de tráfego. Ela constrói uma estrutura tecnológica completa para captar, organizar e converter leads em clientes.",
+    "Anúncios que trazem contatos e a estrutura pra você atender e acompanhar cada um deles.",
 };
 
 export const cases: CaseStudy[] = [
@@ -283,6 +244,12 @@ export const cases: CaseStudy[] = [
     mainMetric: "200 contratos fechados",
     secondaryMetrics: ["1.762 leads", "1.300 leads qualificados", "924 reuniões", "Ticket médio de R$ 6 mil"],
     tags: ["Meta Ads", "CRM", "Automação", "Qualificação"],
+    funnel: [
+      { label: "Leads", value: 1762 },
+      { label: "Qualificados", value: 1300 },
+      { label: "Reuniões", value: 924 },
+      { label: "Contratos fechados", value: 200 },
+    ],
   },
   {
     category: "Clínica",
@@ -292,15 +259,6 @@ export const cases: CaseStudy[] = [
     mainMetric: "+86 agendamentos/mês",
     secondaryMetrics: ["CPL de R$ 32,90", "Taxa de comparecimento 78%", "ROAS de 5,1x"],
     tags: ["Google Ads", "Meta Ads", "Agendamento", "Automação"],
-  },
-  {
-    category: "E-commerce",
-    title: "Performance e ROAS escalável",
-    challenge: "ROAS instável, dependência de poucas campanhas, tracking incompleto.",
-    solution: "Estrutura de funil completo: Google Shopping + Search + Meta Ads, CAPI + GA4 + GTM, dashboards de produto e funil, otimização semanal.",
-    mainMetric: "ROAS de 4,8x",
-    secondaryMetrics: ["+148% receita", "CPL de R$ 18,90", "Ticket médio de R$ 229"],
-    tags: ["Google Ads", "Meta Ads", "Tracking", "Dashboards"],
   },
   {
     category: "Empresa de serviços",
@@ -314,7 +272,7 @@ export const cases: CaseStudy[] = [
 ];
 
 export const authority: AuthorityContent = {
-  text: "Eu uno estratégia de tráfego pago e tecnologia para criar um processo de aquisição mais organizado, mensurável e preparado para crescer.",
+  text: "Sou o Gabriel, gestor de tráfego da Iuris Mídia. Cuido das campanhas pessoalmente, do anúncio ao contato no WhatsApp.",
   indicators: [
     "Meta Ads e Google Ads",
     "Landing pages orientadas a conversão",
@@ -323,6 +281,12 @@ export const authority: AuthorityContent = {
     "Dashboards e leitura de dados",
   ],
 };
+
+/**
+ * Depoimentos reais de clientes. Enquanto esta lista estiver vazia, a seção
+ * não aparece no site. Adicione só depoimentos autorizados pelo cliente.
+ */
+export const testimonials: Testimonial[] = [];
 
 export const process: ProcessStep[] = [
   {
@@ -358,9 +322,9 @@ export const process: ProcessStep[] = [
 ];
 
 export const contact: ContactForm = {
-  title: "Pronto para transformar tráfego pago em clientes?",
-  description: "Preencha o formulário. Vou analisar seu cenário e entrar em contato para entender como estruturar uma operação de aquisição mais eficiente.",
-  buttonLabel: "Quero mais clientes",
+  title: "Vamos conversar sobre o seu negócio?",
+  description: "O caminho mais rápido é o WhatsApp. Se preferir, deixe seu nome e WhatsApp abaixo que eu analiso seu cenário e retorno.",
+  buttonLabel: "Falar com o Gabriel no WhatsApp",
   fields: {
     name: {
       label: "Nome",
@@ -373,13 +337,13 @@ export const contact: ContactForm = {
       required: true,
     },
     email: {
-      label: "E-mail",
+      label: "E-mail (opcional)",
       placeholder: "seu@email.com",
-      required: true,
+      required: false,
     },
     billing: {
-      label: "Faturamento mensal aproximado",
-      required: true,
+      label: "Faturamento mensal aproximado (opcional)",
+      required: false,
       options: [
         { value: "ate-10k", label: "Até R$ 10 mil" },
         { value: "10k-50k", label: "R$ 10 mil a R$ 50 mil" },
@@ -394,9 +358,9 @@ export const contact: ContactForm = {
       required: false,
     },
   },
-  submitLabel: "Solicitar análise",
+  submitLabel: "Quero uma análise gratuita",
   successMessage: "Recebi sua solicitação. Entrarei em contato em até 1 dia útil.",
-  errorMessage: "Ocorreu um erro ao enviar. Tente novamente ou me chame direto no WhatsApp: https://wa.me/5514991314552",
+  errorMessage: "Ocorreu um erro ao enviar. Tente novamente ou me chame direto no WhatsApp: (14) 99131-4552",
   webhookUrl: "https://n8n.globalportfolio.com.br/webhook/portfolio",
 };
 
@@ -426,8 +390,8 @@ export const faq: FAQItem[] = [
     answer: "Reunião semanal de 30 min (ou quinzenal) para revisar métricas, testar hipóteses e alinhar próximos passos. Dashboards acessíveis 24/7.",
   },
   {
-    question: "Atende qualquer nicho?",
-    answer: "Foco em B2B de alto ticket (serviços, consultorias, advocacia, saúde, educação, tecnologia) e e-commerce com ticket acima de R$ 500. Não atendo infoprodutos de baixo ticket ou afiliados.",
+    question: "Que tipo de negócio você atende?",
+    answer: "Atendo negócios que vendem serviço: clínicas, escolas, estética, escritórios e prestadores de serviço em geral. Não atendo infoprodutos de baixo ticket ou afiliados.",
   },
   {
     question: "E se eu já tenho equipe de vendas?",

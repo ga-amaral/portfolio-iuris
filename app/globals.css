@@ -1,15 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #05050a;
-  --color-bg2: #0c0b19;
-  --color-surface: #10101d;
-  --color-surface2: #121122;
-  --color-purple: #8b3dff;
-  --color-violet: #a855f7;
-  --color-blue: #3b82f6;
-  --color-electric: #2563eb;
-  --color-magenta: #d946ef;
+  --color-bg: #09090c;
+  --color-bg2: #101014;
+  --color-surface: #14141a;
+  --color-surface2: #17171e;
+  /* Paleta enxuta: um único acento (índigo suave) sobre fundo quase preto */
+  --color-purple: #7b72e6;
+  --color-violet: #8f87ec;
+  --color-blue: #8f87ec;
+  --color-electric: #6a60d8;
+  --color-magenta: #8f87ec;
+  --color-purple-300: #c5c0f5;
+  --color-purple-400: #a29bf0;
+  --color-purple-500: #7b72e6;
+  --color-purple-600: #6a60d8;
+  --color-purple-700: #5a50c2;
+  --color-violet-500: #7b72e6;
+  --color-violet-600: #6a60d8;
+  --color-blue-300: #c5c0f5;
+  --color-blue-400: #a29bf0;
+  --color-blue-500: #7b72e6;
   --color-fg: #f8fafc;
   --color-muted: #a1a1aa;
   --color-success: #22c55e;
@@ -35,9 +46,6 @@ body {
   min-height: 100vh;
   margin: 0;
   background-color: var(--color-bg);
-  background-image:
-    radial-gradient(ellipse 42rem 32rem at 12% 4%, rgb(139 61 255 / 10%), transparent 72%),
-    radial-gradient(ellipse 38rem 30rem at 88% 18%, rgb(37 99 235 / 9%), transparent 74%);
   color: var(--color-fg);
   font-family: var(--font-sans);
 }
@@ -58,7 +66,7 @@ body {
   top: 1rem;
   left: 1rem;
   transform: translateY(-180%);
-  border: 1px solid rgb(168 85 247 / 65%);
+  border: 1px solid rgb(162 155 240 / 65%);
   border-radius: 0.75rem;
   background: var(--color-surface);
   padding: 0.75rem 1rem;
@@ -72,16 +80,11 @@ body {
 }
 
 .text-gradient {
-  background-image: linear-gradient(105deg, var(--color-purple) 0%, var(--color-violet) 46%, var(--color-blue) 100%);
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: var(--color-purple-400);
 }
 
 .glow-ring {
-  box-shadow:
-    0 0 0 1px rgb(168 85 247 / 34%),
-    0 0 24px rgb(139 61 255 / 16%);
+  box-shadow: 0 0 0 1px rgb(162 155 240 / 34%);
 }
 
 .bg-grid {

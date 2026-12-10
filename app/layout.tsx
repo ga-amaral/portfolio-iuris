@@ -16,20 +16,21 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Iuris Mídia — Performance & Automação",
+  metadataBase: new URL("https://iurismidia.com.br"),
+  title: "Iuris Mídia — Tráfego pago para negócios de serviço",
   description:
-    "Estratégia de tráfego pago, landing pages, CRM e automação para transformar leads em clientes e criar um crescimento mais previsível.",
+    "Anúncios no Meta e no Google para trazer contatos no WhatsApp de clínicas, escolas, estética e prestadores de serviço.",
   openGraph: {
-    title: "Iuris Mídia — Performance & Automação",
+    title: "Iuris Mídia — Tráfego pago para negócios de serviço",
     description:
-      "Uma estrutura completa para captar, organizar e converter leads em clientes.",
+      "Mais clientes pra quem vende serviço, com anúncios no Meta e no Google.",
     locale: "pt_BR",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05050A",
+  themeColor: "#09090C",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

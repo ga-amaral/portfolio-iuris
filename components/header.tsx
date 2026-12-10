@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { nav, site, type NavItem } from "@/data/site-content";
+import { pushDataLayer } from "@/lib/analytics";
 
 function resolveNavTarget(href: string, pathname: string | null) {
   const isAnchor = href.startsWith("#");
@@ -66,7 +67,6 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
   const [isScrolled, setIsScrolled] = React.useState(false);
   const prefersReducedMotion = useReducedMotion();
   const isHome = pathname === "/";
-  const contactHref = isHome ? "#contato" : "/#contato";
 
   React.useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
@@ -108,7 +108,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled || isOpen
-          ? "bg-[#05050A]/90 backdrop-blur-md border-b border-white/5"
+          ? "bg-[#09090C]/95 border-b border-white/5"
           : "bg-transparent"
       )}
       role="banner"
@@ -125,10 +125,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
             className="flex items-center gap-3"
           >
             <span className="font-[Space_Grotesk] text-xl font-bold text-white">
-              IM
-            </span>
-            <span className="hidden sm:block text-sm text-muted-foreground">
-              {site.tagline}
+              {site.name}
             </span>
           </Link>
 
@@ -139,12 +136,18 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
                 item={item}
                 pathname={pathname}
                 className="text-sm font-medium transition-colors"
-                activeClassName="relative text-white after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#8B3DFF] after:to-[#A855F7]"
+                activeClassName="relative text-white after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-purple-400"
                 inactiveClassName="text-muted-foreground hover:text-white"
               />
             ))}
-            <Button size="sm" href={contactHref}>
-              Quero mais clientes
+            <Button
+              size="sm"
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => pushDataLayer({ event: "whatsapp_click", link_location: "header" })}
+            >
+              Falar no WhatsApp
             </Button>
           </div>
 
@@ -180,17 +183,22 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
                 item={item}
                 pathname={pathname}
                 className="block px-2 py-2 text-base font-medium transition-colors"
-                activeClassName="rounded-md border-l-2 border-[#A855F7] bg-[#8B3DFF]/10 pl-3 text-white"
+                activeClassName="rounded-md border-l-2 border-purple-400 bg-purple-500/10 pl-3 text-white"
                 inactiveClassName="text-muted-foreground hover:text-white"
                 onClick={goTo}
               />
             ))}
             <Button
               className="w-full mt-2"
-              href={contactHref}
-              onClick={(e) => goTo(e, contactHref)}
+              href={site.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                setIsOpen(false);
+                pushDataLayer({ event: "whatsapp_click", link_location: "header_mobile" });
+              }}
             >
-              Quero mais clientes
+              Falar no WhatsApp
             </Button>
           </div>
         </motion.div>

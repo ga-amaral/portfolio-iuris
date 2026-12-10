@@ -16,10 +16,14 @@ interface ButtonBaseProps {
 
 interface ButtonLinkProps extends ButtonBaseProps {
   href: string;
+  target?: string;
+  rel?: string;
 }
 
 interface ButtonButtonProps extends ButtonBaseProps {
   href?: never;
+  target?: never;
+  rel?: never;
   disabled?: boolean;
   type?: "button" | "submit" | "reset";
 }
@@ -46,13 +50,13 @@ export function Button(props: ButtonProps) {
   const buttonType = isLink ? undefined : ((props as ButtonButtonProps).type ?? "button");
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05050A] disabled:opacity-50 disabled:pointer-events-none";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090C] disabled:opacity-50 disabled:pointer-events-none";
 
   const variantStyles = {
     primary:
-      "bg-gradient-to-r from-purple-600 to-violet-600 text-white shadow-[0_0_20px_rgba(139,61,255,0.4)] hover:shadow-[0_0_30px_rgba(139,61,255,0.6)] hover:scale-[1.02] active:scale-[0.98]",
+      "bg-purple-600 text-white hover:bg-purple-500 active:bg-purple-700",
     outline:
-      "border border-purple-500/50 text-purple-300 bg-transparent hover:bg-purple-500/10 hover:border-purple-400 hover:text-white",
+      "border border-white/20 text-white bg-transparent hover:bg-white/5 hover:border-white/40",
     ghost:
       "text-muted-foreground bg-transparent hover:bg-white/5 hover:text-foreground",
   };
