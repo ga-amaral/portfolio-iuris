@@ -12,11 +12,11 @@ export interface GlowCardProps extends React.HTMLAttributes<HTMLDivElement> {
 export const GlowCard = React.forwardRef<HTMLDivElement, GlowCardProps>(
   ({ className, variant = "default", hover = true, children, ...props }, ref) => {
     const baseStyles =
-      "relative rounded-2xl bg-[#14141A] border transition-colors duration-200";
+      "glass relative rounded-2xl border transition-colors duration-200";
 
     const variantStyles = {
-      default: "border-white/[0.08]",
-      elevated: "border-white/[0.12]",
+      default: "border-[#8cafff]/15",
+      elevated: "border-[#8cafff]/25 glass-glow",
     };
 
     const hoverStyles = hover

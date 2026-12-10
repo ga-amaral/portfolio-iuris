@@ -50,11 +50,11 @@ export function Button(props: ButtonProps) {
   const buttonType = isLink ? undefined : ((props as ButtonButtonProps).type ?? "button");
 
   const baseStyles =
-    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090C] disabled:opacity-50 disabled:pointer-events-none";
+    "inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#040814] disabled:opacity-50 disabled:pointer-events-none";
 
   const variantStyles = {
     primary:
-      "bg-purple-600 text-white hover:bg-purple-500 active:bg-purple-700",
+      "btn-glow text-white font-semibold",
     outline:
       "border border-white/20 text-white bg-transparent hover:bg-white/5 hover:border-white/40",
     ghost:

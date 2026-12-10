@@ -108,7 +108,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled || isOpen
-          ? "bg-[#09090C]/95 border-b border-white/5"
+          ? "bg-[#040814]/85 backdrop-blur-md border-b border-white/5"
           : "bg-transparent"
       )}
       role="banner"
@@ -124,7 +124,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3"
           >
-            <span className="font-[Space_Grotesk] text-xl font-bold text-white">
+            <span className="font-display text-xl font-bold tracking-tight text-white">
               {site.name}
             </span>
           </Link>
@@ -137,7 +137,7 @@ function HeaderContent({ pathname }: { pathname: string | null }) {
                 pathname={pathname}
                 className="text-sm font-medium transition-colors"
                 activeClassName="relative text-white after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:bg-purple-400"
-                inactiveClassName="text-muted-foreground hover:text-white"
+                inactiveClassName="text-white/75 hover:text-white"
               />
             ))}
             <Button

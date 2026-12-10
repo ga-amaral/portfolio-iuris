@@ -127,21 +127,23 @@ export const site: SiteConfig = {
 };
 
 export const nav: NavItem[] = [
-  { label: "Início", href: "#inicio" },
+  { label: "Serviços", href: "#servicos" },
   { label: "Resultados", href: "#resultados" },
-  { label: "Soluções", href: "#solucoes" },
-  { label: "Método", href: "#metodo" },
-  { label: "Sobre", href: "#sobre" },
+  { label: "Como funciona", href: "#como-funciona" },
   { label: "Dúvidas", href: "#duvidas" },
+];
+
+/** Links extras que aparecem só no rodapé. */
+export const footerNav: NavItem[] = [
   { label: "Blog", href: "/blog" },
   { label: "Contato", href: "#contato" },
 ];
 
 export const hero: HeroContent = {
   label: "TRÁFEGO PAGO PARA NEGÓCIOS DE SERVIÇO",
-  title: "Mais clientes pra quem vende serviço, com anúncios no Meta e no Google.",
-  highlight: "com anúncios no Meta e no Google",
-  subtitle: "Eu crio e gerencio seus anúncios pra trazer contatos no WhatsApp: clínicas, escolas, estética, prestadores de serviço. Você fala direto comigo, o Gabriel.",
+  title: "Mais clientes pra quem vende serviço",
+  highlight: "clientes",
+  subtitle: "Anúncios no Meta e no Google que trazem contatos direto pro seu WhatsApp. Você fala direto comigo, o Gabriel.",
   ctas: {
     primary: { label: "Falar com o Gabriel no WhatsApp", href: site.whatsappHref },
     secondary: { label: "Ver resultados", href: "#resultados" },
@@ -230,7 +232,7 @@ export const services: Service[] = [
 
 export const servicesSection: SectionContent = {
   eyebrow: "SERVIÇOS",
-  title: "O que eu faço pelo seu negócio.",
+  title: "O que eu faço pelo seu negócio",
   subtitle:
     "Anúncios que trazem contatos e a estrutura pra você atender e acompanhar cada um deles.",
 };
@@ -292,32 +294,61 @@ export const process: ProcessStep[] = [
   {
     number: "01",
     title: "Diagnóstico",
-    description: "Analiso seu momento atual: oferta, público, canais, ferramentas e gargalos comerciais.",
+    description: "Entendo sua oferta, seu público e de onde vêm seus clientes hoje.",
     icon: "Search",
   },
   {
     number: "02",
     title: "Estratégia",
-    description: "Desenho o funil completo: estrutura de campanhas, páginas, CRM, automações e métricas-chave.",
+    description: "Defino canais, público, verba e a página que vai receber o contato.",
     icon: "Target",
   },
   {
     number: "03",
-    title: "Estrutura e rastreamento",
-    description: "Implemento landing pages, CRM, pixel, CAPI, GTM, GA4 e UTM padronizado antes de ligar tráfego.",
-    icon: "FileText",
-  },
-  {
-    number: "04",
-    title: "Campanhas e automações",
-    description: "Lanço tráfego pago, ativo fluxos de follow-up, qualificação e agendamento. Acompanho diariamente.",
+    title: "Campanhas no ar",
+    description: "Subo os anúncios no Meta e no Google com o rastreamento configurado.",
     icon: "Zap",
   },
   {
-    number: "05",
-    title: "Otimização contínua",
-    description: "Reuniões semanais de performance: ajustes de criativo, segmentação, lances, páginas e automações.",
+    number: "04",
+    title: "Otimização",
+    description: "Acompanho as campanhas todo dia e reviso os resultados com você toda semana.",
     icon: "TrendingUp",
+  },
+];
+
+export interface ServiceTile {
+  key: "meta" | "google" | "pagina" | "whatsapp" | "relatorio";
+  title: string;
+  description: string;
+}
+
+/** Os 5 blocos da seção "O que eu faço pelo seu negócio". */
+export const serviceTiles: ServiceTile[] = [
+  {
+    key: "meta",
+    title: "Meta Ads",
+    description: "Anúncios no Instagram e no Facebook que levam o cliente direto pro seu WhatsApp.",
+  },
+  {
+    key: "google",
+    title: "Google Ads",
+    description: "Seu serviço aparecendo na pesquisa do Google pra quem já está procurando.",
+  },
+  {
+    key: "pagina",
+    title: "Página de captura",
+    description: "Uma página rápida no celular, feita pra transformar visita em contato.",
+  },
+  {
+    key: "whatsapp",
+    title: "WhatsApp e CRM",
+    description: "Cada contato organizado num funil, pra nenhum cliente ficar sem resposta.",
+  },
+  {
+    key: "relatorio",
+    title: "Relatório semanal",
+    description: "Toda semana você vê quantos contatos entraram, quanto custou e o próximo passo.",
   },
 ];
 

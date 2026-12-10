@@ -1,81 +1,35 @@
-"use client";
-
-import * as React from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Reveal, RevealItem } from "@/components/ui/reveal";
 import { process } from "@/data/site-content";
-import { FileText, Search, Target, TrendingUp, Zap } from "lucide-react";
-
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Search,
-  Target,
-  FileText,
-  Zap,
-  TrendingUp,
-};
 
 export default function ProcessSection() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <section
-      id="metodo"
-      className="relative overflow-hidden border-t border-white/5 bg-[#0D0D11] py-12 md:py-20 lg:py-28"
-      aria-labelledby="process-heading"
-    >
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal direction="up">
-          <SectionHeading
-            eyebrow="COMO FUNCIONA"
-            title="Do investimento em anúncio à venda: um processo conectado."
-            textAlign="center"
-          />
-        </Reveal>
-
-        <div className="relative mx-auto mt-10 max-w-5xl sm:mt-12">
-          <motion.div
-            aria-hidden="true"
-            className="absolute bottom-5 left-5 top-5 w-px origin-top bg-purple-500/50 md:left-1/2"
-            initial={prefersReducedMotion ? false : { scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: "easeOut" }}
-          />
-
-          <div className="space-y-3 sm:space-y-4">
-            {process.map((step, index) => {
-              const Icon = iconMap[step.icon];
-              const isLeft = index % 2 === 0;
-
-              return (
-                <RevealItem key={step.number} index={index} direction="up">
-                  <div className="relative grid grid-cols-[2.75rem_minmax(0,1fr)] items-stretch md:grid-cols-[minmax(0,1fr)_3.5rem_minmax(0,1fr)]">
-                    <article
-                      className={`col-start-2 row-start-1 flex min-w-0 items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#14141A] p-4 sm:p-5 ${isLeft ? "md:col-start-1 md:flex-row-reverse md:text-right" : "md:col-start-3"}`}
-                    >
-                      <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.04] text-purple-300">
-                        <Icon className="size-5" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-display text-base font-semibold text-white sm:text-lg">
-                          {step.title}
-                        </span>
-                        <span className="mt-1 block text-sm leading-5 text-muted-foreground">
-                          {step.description}
-                        </span>
-                      </span>
-                    </article>
-                    <span className="absolute left-0 top-3.5 z-10 grid size-10 place-items-center rounded-full border border-white/20 bg-[#14141A] font-display text-xs font-bold text-purple-200 md:static md:col-start-2 md:row-start-1 md:my-auto md:size-12">
-                      {step.number}
-                    </span>
-                  </div>
-                </RevealItem>
-              );
-            })}
-          </div>
+    <section id="como-funciona" aria-labelledby="processo-heading" className="relative py-16 md:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow">Passo a passo</p>
+          <h2 id="processo-heading" className="mt-3 font-serif text-4xl leading-tight text-white sm:text-5xl lg:text-6xl">
+            Como <span className="accent-serif">funciona</span>
+          </h2>
+          <p className="mt-4 text-base text-white/65 sm:text-lg">Do primeiro papo até as campanhas rodando, você acompanha tudo comigo.</p>
         </div>
+
+        <ol className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+          {/* linha do tempo */}
+          <span
+            className="pointer-events-none absolute left-[22px] top-2 bottom-2 w-px bg-gradient-to-b from-[#3b7bff] via-[#3b7bff]/60 to-transparent md:left-[12%] md:right-[12%] md:top-[22px] md:bottom-auto md:h-px md:w-auto md:bg-gradient-to-r md:from-[#3b7bff]/20 md:via-[#6ea2ff] md:to-[#3b7bff]/20 md:shadow-[0_0_12px_#3b7bff]"
+            aria-hidden="true"
+          />
+          {process.map((step) => (
+            <li key={step.number} className="relative flex gap-5 md:flex-col md:items-center md:text-center">
+              <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#6ea2ff]/60 bg-[#081024] font-display text-sm font-semibold text-white shadow-[0_0_24px_-2px_rgba(59,123,255,0.8)]">
+                {step.number}
+              </span>
+              <div>
+                <h3 className="text-lg font-semibold text-white md:mt-5">{step.title}</h3>
+                <p className="mt-1.5 max-w-xs text-sm leading-relaxed text-white/60 md:mx-auto">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

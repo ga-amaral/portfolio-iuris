@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
-import { footer, nav, site } from "@/data/site-content";
+import { footer, footerNav, nav, site } from "@/data/site-content";
 import { pushDataLayer } from "@/lib/analytics";
 
 function FooterContent({ pathname }: { pathname: string | null }) {
@@ -14,7 +14,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
   return (
     <footer
       id="footer"
-      className="relative border-t border-white/5 bg-[#09090C]"
+      className="relative border-t border-white/10 bg-[#030611]"
       role="contentinfo"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
@@ -26,7 +26,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
                 aria-label="Iuris Mídia - página inicial"
                 className="inline-flex items-center gap-3 mb-4"
               >
-                <span className="font-[Space_Grotesk] text-xl font-bold text-white">
+                <span className="font-display text-xl font-bold tracking-tight text-white">
                   {site.name}
                 </span>
               </Link>
@@ -42,7 +42,7 @@ function FooterContent({ pathname }: { pathname: string | null }) {
                 Navegação
               </h4>
               <ul className="space-y-3">
-                {nav.map((item) => {
+                {[...nav, ...footerNav].map((item) => {
                   const isAnchor = item.href.startsWith("#");
                   const resolvedHref = isAnchor ? (isHome ? item.href : `/${item.href}`) : item.href;
                   const isActive = !isAnchor && Boolean(pathname?.startsWith(item.href));

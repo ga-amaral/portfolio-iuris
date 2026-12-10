@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Header from "@/components/header";
 import Hero from "@/components/hero";
-import ProblemSection from "@/components/problem-section";
 import Services from "@/components/services";
 import CaseStudies from "@/components/case-studies";
 import AuthoritySection from "@/components/authority-section";
 import ProcessSection from "@/components/process-section";
 import FaqSection from "@/components/faq-section";
 import ContactForm from "@/components/contact-form";
+import FinalCta from "@/components/final-cta";
 import Footer from "@/components/footer";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 
@@ -36,17 +36,17 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#09090C] text-white antialiased">
+    <div className="min-h-screen overflow-x-clip bg-bg text-white antialiased">
       <Header />
-      <main id="main-content" className="pt-16">
+      <main id="main-content">
         <Hero />
-        <ProblemSection />
+        <AuthoritySection />
         <Services />
         <CaseStudies />
-        <AuthoritySection />
         <ProcessSection />
         <FaqSection />
         <ContactForm />
+        <FinalCta />
       </main>
       <Footer />
       <WhatsAppButton />

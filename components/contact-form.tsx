@@ -183,7 +183,7 @@ export default function ContactForm() {
   return (
     <section
       id="contato"
-      className="relative overflow-hidden border-t border-white/5 py-12 md:py-20 lg:py-28"
+      className="relative overflow-hidden py-16 md:py-24"
       aria-label="Contato"
     >
 
@@ -261,7 +261,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("name", e.target.value)}
                       onBlur={() => handleBlur("name")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#081024] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.name && errors.name
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -297,7 +297,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("whatsapp", formatPhone(e.target.value))}
                       onBlur={() => handleBlur("whatsapp")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#081024] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.whatsapp && errors.whatsapp
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -334,7 +334,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("email", e.target.value)}
                       onBlur={() => handleBlur("email")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
+                        "w-full px-4 py-3 bg-[#081024] border rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all",
                         touched.email && errors.email
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -369,7 +369,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("billing", e.target.value)}
                       onBlur={() => handleBlur("billing")}
                       className={cn(
-                        "w-full px-4 py-3 bg-[#101014] border rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all appearance-none",
+                        "w-full px-4 py-3 bg-[#081024] border rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all appearance-none",
                         touched.billing && errors.billing
                           ? "border-red-500/50 focus:ring-red-500/50"
                           : "border-white/10 hover:border-white/20"
@@ -412,7 +412,7 @@ export default function ContactForm() {
                       onChange={(e) => handleChange("message", e.target.value)}
                       onBlur={() => handleBlur("message")}
                       rows={4}
-                      className="w-full px-4 py-3 bg-[#101014] border border-white/10 rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all resize-none"
+                      className="w-full px-4 py-3 bg-[#081024] border border-white/10 rounded-xl text-white placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-400/50 focus:border-transparent transition-all resize-none"
                       placeholder={contact.fields.message.placeholder}
                       disabled={isSubmitting}
                     />

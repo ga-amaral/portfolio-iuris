@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { GradientText } from "./gradient-text";
 
 export interface SectionHeadingProps {
   eyebrow?: string;
@@ -28,7 +27,7 @@ export const SectionHeading = React.forwardRef<HTMLDivElement, SectionHeadingPro
       return (
         <>
           {parts[0]}
-          <GradientText>{highlight}</GradientText>
+          <span className="accent-serif">{highlight}</span>
           {parts[1]}
         </>
       );
@@ -48,7 +47,7 @@ export const SectionHeading = React.forwardRef<HTMLDivElement, SectionHeadingPro
             {eyebrow}
           </span>
         )}
-        <h2 className="font-[Space_Grotesk] text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight text-white">
           {renderTitle()}
         </h2>
         {subtitle && (
