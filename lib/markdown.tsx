@@ -18,7 +18,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
     const key = `${keyPrefix}-${i++}`;
     if (tok.startsWith("`")) {
       nodes.push(
-        <code key={key} className="rounded bg-white/10 px-1.5 py-0.5 text-[0.9em] text-violet-300">
+        <code key={key} className="rounded bg-white/10 px-1.5 py-0.5 text-[0.9em] text-[#a9c6ff]">
           {tok.slice(1, -1)}
         </code>
       );
@@ -35,7 +35,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
           <a
             key={key}
             href={href}
-            className="text-violet-400 underline underline-offset-4 hover:text-violet-300"
+            className="text-[#6ea2ff] underline decoration-[#6ea2ff]/50 underline-offset-4 transition-colors hover:text-[#a9c6ff]"
             {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           >
             {lm[1]}
@@ -56,7 +56,7 @@ export function Markdown({ content }: { content: string }) {
   const out: React.ReactNode[] = [];
   let i = 0;
   let k = 0;
-  const heading = "font-[Space_Grotesk] font-bold tracking-tight text-white";
+  const heading = "font-serif font-normal tracking-normal text-white";
 
   while (i < lines.length) {
     const line = lines[i];
@@ -68,7 +68,7 @@ export function Markdown({ content }: { content: string }) {
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++;
       out.push(
-        <pre key={k++} className="my-6 overflow-x-auto rounded-xl border border-white/10 bg-[#0C0B19] p-4 text-sm text-slate-200">
+        <pre key={k++} className="my-6 overflow-x-auto rounded-xl border border-[#6ea2ff]/20 bg-[#081024] p-4 text-sm text-slate-200">
           <code>{buf.join("\n")}</code>
         </pre>
       );
@@ -87,7 +87,7 @@ export function Markdown({ content }: { content: string }) {
               alt={img[1]}
               loading="lazy"
               decoding="async"
-              className="w-full rounded-2xl border border-purple-400/20 bg-[#0C0B19]"
+              className="w-full rounded-2xl border border-[#6ea2ff]/20 bg-[#081024]"
             />
             {img[1] && <figcaption className="mt-3 text-center text-sm text-muted">{img[1]}</figcaption>}
           </figure>
@@ -101,8 +101,8 @@ export function Markdown({ content }: { content: string }) {
     if (h) {
       const level = h[1].length;
       const children = renderInline(h[2], `h${k}`);
-      if (level === 3) out.push(<h3 key={k++} className={`${heading} mt-8 mb-3 text-xl md:text-2xl`}>{children}</h3>);
-      else out.push(<h2 key={k++} className={`${heading} mt-12 mb-4 text-2xl md:text-3xl`}>{children}</h2>);
+      if (level === 3) out.push(<h3 key={k++} className={`${heading} mt-8 mb-3 text-2xl md:text-3xl`}>{children}</h3>);
+      else out.push(<h2 key={k++} className={`${heading} mt-12 mb-4 text-3xl md:text-4xl`}>{children}</h2>);
       i++;
       continue;
     }
@@ -117,7 +117,7 @@ export function Markdown({ content }: { content: string }) {
       const buf: string[] = [];
       while (i < lines.length && lines[i].startsWith(">")) buf.push(lines[i++].replace(/^>\s?/, ""));
       out.push(
-        <blockquote key={k++} className="my-6 border-l-2 border-purple-500 bg-white/[0.03] py-3 pl-5 pr-4 text-slate-300">
+        <blockquote key={k++} className="my-6 rounded-r-xl border-l-[3px] border-[#3b7bff] bg-[#3b7bff]/[0.08] py-4 pl-5 pr-4 font-serif text-xl italic leading-relaxed text-white/85 shadow-[inset_0_0_30px_-20px_rgba(59,123,255,0.8)]">
           {renderInline(buf.join(" "), `q${k}`)}
         </blockquote>
       );
@@ -134,7 +134,7 @@ export function Markdown({ content }: { content: string }) {
         items.push(<li key={items.length}>{renderInline(lines[i].replace(re, ""), `l${k}-${items.length}`)}</li>);
         i++;
       }
-      const cls = "my-5 space-y-2 pl-6 text-muted-foreground marker:text-purple-400 " + (ordered ? "list-decimal" : "list-disc");
+      const cls = "my-5 space-y-2 pl-6 text-[#d5ddef] marker:text-[#6ea2ff] " + (ordered ? "list-decimal" : "list-disc");
       out.push(ordered ? <ol key={k++} className={cls}>{items}</ol> : <ul key={k++} className={cls}>{items}</ul>);
       continue;
     }
@@ -146,7 +146,7 @@ export function Markdown({ content }: { content: string }) {
       !/^(#{1,3}\s|```|>|[-*]\s|\d+\.\s|-{3,}$|!\[[^\]]*\]\([^)\s]+\)$)/.test(lines[i].trim())
     ) buf.push(lines[i++]);
     out.push(
-      <p key={k++} className="my-5 text-base leading-8 text-muted-foreground md:text-lg">
+      <p key={k++} className="my-5 text-[1.0625rem] leading-8 text-[#d5ddef] md:text-lg">
         {renderInline(buf.join(" "), `p${k}`)}
       </p>
     );

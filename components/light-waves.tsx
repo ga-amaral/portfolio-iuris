@@ -45,9 +45,12 @@ function WaveSet({ id }: { id: string }) {
 export function LightWaves({
   className = "",
   speed = "38s",
+  idPrefix = "",
 }: {
   className?: string;
   speed?: string;
+  /** Diferencia os IDs dos degradês quando há mais de um grupo de ondas na página. */
+  idPrefix?: string;
 }) {
   return (
     <div
@@ -57,15 +60,15 @@ export function LightWaves({
       {/* brilho difuso (camada borrada, estática) */}
       <div className="absolute inset-0 opacity-70 blur-[18px]">
         <div className="wave-track flex h-full w-[200%]" style={{ ["--wave-speed" as string]: speed }}>
-          <WaveSet id="blur-a" />
-          <WaveSet id="blur-b" />
+          <WaveSet id={`${idPrefix}blur-a`} />
+          <WaveSet id={`${idPrefix}blur-b`} />
         </div>
       </div>
       {/* linhas nítidas */}
       <div className="absolute inset-0">
         <div className="wave-track flex h-full w-[200%]" style={{ ["--wave-speed" as string]: speed }}>
-          <WaveSet id="sharp-a" />
-          <WaveSet id="sharp-b" />
+          <WaveSet id={`${idPrefix}sharp-a`} />
+          <WaveSet id={`${idPrefix}sharp-b`} />
         </div>
       </div>
     </div>

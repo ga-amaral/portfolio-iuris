@@ -8,18 +8,20 @@ import { BlogCta } from "./blog-cta";
 import { BlogSidebar } from "./blog-sidebar";
 import { FeedCard } from "./feed-card";
 import { Pagination } from "./pagination";
+import { BlogBackground } from "./blog-background";
 
 export function BlogListing({ page }: { page: number }) {
   const posts = getPostsPage(page);
   return (
-    <div className="min-h-screen bg-[#05050A] text-white antialiased">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-bg text-white antialiased">
+      <BlogBackground idPrefix="blog-" />
       <Header />
       <main id="main-content" className="pt-16">
         <BlogHero />
         <section aria-labelledby="blog-posts" className="pb-12 md:pb-20 lg:pb-28">
           <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-8">
             <div>
-              <h2 id="blog-posts" className="mb-6 font-display text-2xl font-bold md:text-3xl">
+              <h2 id="blog-posts" className="mb-6 font-serif text-3xl text-white md:text-4xl">
                 {page === 1 ? "Últimas publicações" : `Publicações · página ${page}`}
               </h2>
               {posts.length ? (

@@ -6,8 +6,8 @@ import { PostCover } from "./post-cover";
 
 export function PostMeta({ post }: { post: BlogPost }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
-      <span className="text-xs font-semibold uppercase tracking-widest text-purple-400">{post.category}</span>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/55">
+      <span className="text-xs font-semibold uppercase tracking-widest text-[#6ea2ff]">{post.category}</span>
       <time dateTime={post.date}>{formatDate(post.date)}</time>
       <span>{post.readingMinutes} min de leitura</span>
     </div>
@@ -19,7 +19,7 @@ export function PostTags({ tags }: { tags: string[] }) {
   return (
     <ul aria-label="Tags" className="flex flex-wrap gap-2">
       {tags.map((tag) => (
-        <li key={tag} className="rounded-full border border-purple-400/20 bg-purple-400/5 px-3 py-1 text-xs text-purple-200">{tag}</li>
+        <li key={tag} className="rounded-full border border-[#6ea2ff]/25 bg-[#3b7bff]/10 px-3 py-1 text-xs text-[#cfe0ff]">{tag}</li>
       ))}
     </ul>
   );

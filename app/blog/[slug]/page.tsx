@@ -11,6 +11,7 @@ import { BlogSidebar } from "@/components/blog/blog-sidebar";
 import { FeedCard } from "@/components/blog/feed-card";
 import { getAllSlugs, getPostBySlug, getRelatedPosts } from "@/lib/blog";
 import { Markdown } from "@/lib/markdown";
+import { BlogBackground } from "@/components/blog/blog-background";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -68,7 +69,8 @@ export default async function PostPage({ params }: Props) {
   };
 
   return (
-    <div className="min-h-screen bg-[#05050A] text-white antialiased">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-bg text-white antialiased">
+      <BlogBackground idPrefix="post-" />
       <Header />
       <main id="main-content" className="pt-16">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
@@ -78,7 +80,7 @@ export default async function PostPage({ params }: Props) {
             <Reveal className="min-w-0 max-w-[720px] break-words motion-reduce:!opacity-100 motion-reduce:!transform-none">
               <Markdown content={post.content} />
               {post.tags.length > 0 && (
-                <footer className="mt-10 border-t border-purple-400/20 pt-6">
+                <footer className="mt-10 border-t border-[#6ea2ff]/20 pt-6">
                   <PostTags tags={post.tags} />
                 </footer>
               )}
@@ -89,7 +91,7 @@ export default async function PostPage({ params }: Props) {
         {related.length > 0 && (
           <section aria-labelledby="leia-tambem" className="py-12">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <h2 id="leia-tambem" className="mb-6 font-display text-2xl font-bold md:text-3xl">Leia também</h2>
+              <h2 id="leia-tambem" className="mb-6 font-serif text-3xl text-white md:text-4xl">Leia também</h2>
               <ul className="grid gap-6 md:grid-cols-2">
                 {related.map((p) => <li key={p.slug}><FeedCard post={p} /></li>)}
               </ul>

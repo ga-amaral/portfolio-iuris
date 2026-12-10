@@ -30,9 +30,9 @@ function BrandCover({ post }: { post: CoverPost }) {
       <svg aria-hidden="true" viewBox="0 0 800 450" className="absolute inset-0 size-full">
         <defs>
           <linearGradient id={gradient} x2="100%" y2="0%">
-            <stop stopColor="#8B3DFF" />
-            <stop offset=".55" stopColor="#A855F7" />
-            <stop offset="1" stopColor="#2563EB" />
+            <stop stopColor="#1d4ed8" />
+            <stop offset=".55" stopColor="#3b7bff" />
+            <stop offset="1" stopColor="#8db4ff" />
           </linearGradient>
         </defs>
         <g fill="none" stroke={`url(#${gradient})`}>
@@ -40,10 +40,10 @@ function BrandCover({ post }: { post: CoverPost }) {
           <circle cx={540 + seed % 100} cy="192" r="117" opacity=".14" />
           <path d="M80 362H720M80 362V124" opacity=".25" />
           <polyline points={points.map(({ x, y }) => `${x},${y}`).join(" ")} strokeWidth="5" strokeLinejoin="round" />
-          {points.map(({ x, y }) => <circle key={x} cx={x} cy={y} r="8" fill="#10101D" strokeWidth="4" />)}
+          {points.map(({ x, y }) => <circle key={x} cx={x} cy={y} r="8" fill="#081024" strokeWidth="4" />)}
         </g>
       </svg>
-      <span aria-hidden="true" className="absolute left-4 top-4 max-w-[85%] truncate rounded-full border border-purple-400/30 bg-bg/90 px-3 py-1 text-xs font-medium text-purple-200">
+      <span aria-hidden="true" className="absolute left-4 top-4 max-w-[85%] truncate rounded-full border border-[#6ea2ff]/35 bg-bg/90 px-3 py-1 text-xs font-medium text-[#cfe0ff]">
         {post.category}
       </span>
     </div>
@@ -59,7 +59,7 @@ export function PostCover({ post, variant, priority = false }: {
   const image = post.image;
 
   return (
-    <div className={`relative aspect-[16/9] w-full overflow-hidden border border-purple-400/20 bg-bg2 ${variant === "hero" ? "max-w-5xl rounded-2xl shadow-[0_0_28px_rgba(139,61,255,0.13)]" : "rounded-xl"}`}>
+    <div className={`relative aspect-[16/9] w-full overflow-hidden border border-[#6ea2ff]/25 bg-bg2 ${variant === "hero" ? "max-w-5xl rounded-2xl shadow-[0_0_40px_-8px_rgba(59,123,255,0.45)]" : "rounded-xl"}`}>
       {!image ? <BrandCover post={post} /> : /^https:\/\//i.test(image) ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} className="absolute inset-0 size-full object-cover" />
